@@ -1,70 +1,137 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="si">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#090b14">
-  <title>NELITH SUPER WEB 2027</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="app.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NELITH SUPER WEB 2027</title>
+<style>
+body {
+  margin: 0;
+  background: #090b16;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+header {
+  padding: 25px;
+  background: #17152e;
+  color: #a58aff;
+}
+h1 { font-size: 35px; }
+.hero { padding: 70px 15px; }
+.hero h2 { font-size: 40px; }
+span { color: #63e6e2; }
+button {
+  background: #8065ef;
+  color: white;
+  padding: 13px 22px;
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+  margin: 5px;
+}
+.card {
+  background: #171c33;
+  padding: 25px;
+  margin: 15px auto;
+  max-width: 450px;
+  border-radius: 15px;
+}
+input, textarea {
+  padding: 12px;
+  margin: 7px;
+  border-radius: 8px;
+  border: 0;
+  width: 80%;
+}
+#chat {
+  background: #171c33;
+  padding: 20px;
+  max-width: 450px;
+  margin: auto;
+  border-radius: 15px;
+}
+footer { padding: 30px; color: #aaa; }
+</style>
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="#" aria-label="NELITH SUPER WEB home">
-      <span class="brand-mark">N</span>
-      <span>NELITH <b>SUPER WEB</b><small>2027 · COMMUNITY</small></span>
-    </a>
-    <nav>
-      <a href="#home">Home</a>
-      <a href="#features">Features</a>
-    </nav>
-  </header>
 
-  <main>
-    <section id="home" class="hero">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="status-dot"></span> YOUR SPACE ON THE WEB</p>
-        <h1>Welcome to<br><span>NELITH SUPER WEB</span></h1>
-        <p class="intro">Password හෝ account එකක් නැතුව site එක පහසුවෙන් explore කරන්න. Dark neon experience එකත් mobile සහ desktop එකත් සඳහා සකස් කර ඇත.</p>
-        <a class="button button-primary" href="#features">Explore <span aria-hidden="true">→</span></a>
-      </div>
-      <div class="hero-art" aria-hidden="true">
-        <div class="orbit orbit-one"></div>
-        <div class="orbit orbit-two"></div>
-        <div class="core">N<span>✦</span></div>
-        <div class="art-label">BUILD · CONNECT · CREATE</div>
-      </div>
-    </section>
+<header>
+<h1>NELITH <span>SUPER WEB</span> 2027</h1>
+<p>WELCOME TO MY DIGITAL WORLD</p>
+</header>
 
-    <section id="features" class="account-section">
-      <div class="section-heading">
-        <p class="eyebrow">FEATURES</p>
-        <h2>Everything in one place</h2>
-        <p>NELITH SUPER WEB 2027 — dark neon experience.</p>
-      </div>
-      <div class="feature-grid">
-        <article class="panel feature-card">
-          <span class="feature-icon">✦</span>
-          <h3>Modern design</h3>
-          <p>Dark neon interface for desktop and mobile.</p>
-        </article>
-        <article class="panel feature-card">
-          <span class="feature-icon">⚡</span>
-          <h3>Fast & simple</h3>
-          <p>Open instantly with no account or password needed.</p>
-        </article>
-        <article class="panel feature-card">
-          <span class="feature-icon">◎</span>
-          <h3>Easy to expand</h3>
-          <p>Text, images, sections and colours are easy to update.</p>
-        </article>
-      </div>
-    </section>
-  </main>
+<section class="hero">
+<h2>ඔබේ ලෝකය.<br><span>ඔබේ Community එක.</span></h2>
+<p>අලුත් අත්දැකීම් සමඟ එකතු වෙන්න!</p>
+<button onclick="showLogin()">JOIN NOW</button>
+</section>
 
-  <footer>
-    <span>© 2027 NELITH SUPER WEB</span>
-    <span>Made for the curious <span class="accent">✦</span></span>
-  </footer>
+<div class="card">
+<h2>👤 Create Account</h2>
+<input id="username" placeholder="ඔබේ නම">
+<input id="email" type="email" placeholder="Email">
+<input id="password" type="password" placeholder="Password">
+<button onclick="register()">Register</button>
+<p id="result"></p>
+</div>
+
+<div class="card">
+<h2>🌐 Community</h2>
+<textarea id="post" placeholder="ඔබේ අදහස ලියන්න"></textarea>
+<button onclick="addPost()">Post කරන්න</button>
+<div id="posts"></div>
+</div>
+
+<div class="card">
+<h2>🤖 NELITH AI ROBOT</h2>
+<div id="chat">
+<p>ආයුබෝවන්! මම Nelith Robot.</p>
+<input id="question" placeholder="ප්‍රශ්නයක් අහන්න">
+<button onclick="askRobot()">Send</button>
+<div id="answer"></div>
+</div>
+</div>
+
+<footer>
+© 2027 NELITH SUPER WEB
+</footer>
+
+<script>
+function showLogin() {
+ document.getElementById("username").focus();
+}
+
+function register() {
+ let name = document.getElementById("username").value;
+ let email = document.getElementById("email").value;
+ let password = document.getElementById("password").value;
+
+ if(!name || !email || !password) {
+   alert("සියලු විස්තර පුරවන්න!");
+   return;
+ }
+
+ document.getElementById("result").innerText =
+ "ආයුබෝවන් " + name + "!";
+}
+
+function addPost() {
+ let post = document.getElementById("post").value;
+ if(!post) return;
+ let p = document.createElement("p");
+ p.innerText = post;
+ document.getElementById("posts").prepend(p);
+ document.getElementById("post").value = "";
+}
+
+function askRobot() {
+ let q = document.getElementById("question").value;
+ let a = "ආයුබෝවන්! ඔබ ඇසුවේ: " + q +
+ ". මම Nelith Robot! 🤖";
+ document.getElementById("answer").innerText = a;
+}
+</script>
+
 </body>
 </html>
