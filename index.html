@@ -6,7 +6,6 @@
   <meta name="theme-color" content="#090b14">
   <title>NELITH SUPER WEB 2027</title>
   <link rel="stylesheet" href="style.css">
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="app.js" defer></script>
 </head>
 <body>
@@ -17,8 +16,7 @@
     </a>
     <nav>
       <a href="#home">Home</a>
-      <a href="#account">Account</a>
-      <button id="logout-button" class="button button-outline hidden" type="button">Logout</button>
+      <a href="#features">Features</a>
     </nav>
   </header>
 
@@ -27,8 +25,8 @@
       <div class="hero-copy">
         <p class="eyebrow"><span class="status-dot"></span> YOUR SPACE ON THE WEB</p>
         <h1>Welcome to<br><span>NELITH SUPER WEB</span></h1>
-        <p class="intro">ඔබේ account එකක් සාදා community එකට එකතු වෙන්න. ඔබේ තොරතුරු සුරක්ෂිතව Supabase මඟින් කළමනාකරණය වේ.</p>
-        <a class="button button-primary" href="#account">Get started <span aria-hidden="true">→</span></a>
+        <p class="intro">Password හෝ account එකක් නැතුව site එක පහසුවෙන් explore කරන්න. Dark neon experience එකත් mobile සහ desktop එකත් සඳහා සකස් කර ඇත.</p>
+        <a class="button button-primary" href="#features">Explore <span aria-hidden="true">→</span></a>
       </div>
       <div class="hero-art" aria-hidden="true">
         <div class="orbit orbit-one"></div>
@@ -38,68 +36,29 @@
       </div>
     </section>
 
-    <section id="account" class="account-section">
+    <section id="features" class="account-section">
       <div class="section-heading">
-        <p class="eyebrow">MEMBER AREA</p>
-        <h2>Your account</h2>
-        <p>Register කරන්න, නැත්නම් දැනටමත් account එකක් ඇත්නම් login වෙන්න.</p>
+        <p class="eyebrow">FEATURES</p>
+        <h2>Everything in one place</h2>
+        <p>NELITH SUPER WEB 2027 — dark neon experience.</p>
       </div>
-
-      <div id="auth-card" class="panel auth-card">
-        <div class="tabs" role="tablist" aria-label="Account options">
-          <button id="login-tab" class="tab active" type="button" role="tab" aria-selected="true">Login</button>
-          <button id="register-tab" class="tab" type="button" role="tab" aria-selected="false">Create account</button>
-        </div>
-        <form id="auth-form">
-          <label id="username-field" class="field hidden">
-            Username
-            <input id="username" name="username" type="text" autocomplete="username" minlength="2" maxlength="30" placeholder="ඔබේ නම">
-          </label>
-          <label class="field">
-            Email
-            <input id="email" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
-          </label>
-          <label class="field">
-            Password
-            <input id="password" name="password" type="password" autocomplete="current-password" minlength="8" required placeholder="අවම අක්ෂර 8">
-          </label>
-          <label id="confirm-field" class="field hidden">
-            Confirm password
-            <input id="confirm-password" name="confirm-password" type="password" autocomplete="new-password" minlength="8" placeholder="Password එක නැවත ඇතුළත් කරන්න">
-          </label>
-          <button id="submit-button" class="button button-primary full-width" type="submit">Login</button>
-        </form>
-        <button id="forgot-button" class="text-button" type="button">Forgot password?</button>
-        <p id="auth-message" class="message" role="status" aria-live="polite"></p>
+      <div class="feature-grid">
+        <article class="panel feature-card">
+          <span class="feature-icon">✦</span>
+          <h3>Modern design</h3>
+          <p>Dark neon interface for desktop and mobile.</p>
+        </article>
+        <article class="panel feature-card">
+          <span class="feature-icon">⚡</span>
+          <h3>Fast & simple</h3>
+          <p>Open instantly with no account or password needed.</p>
+        </article>
+        <article class="panel feature-card">
+          <span class="feature-icon">◎</span>
+          <h3>Easy to expand</h3>
+          <p>Text, images, sections and colours are easy to update.</p>
+        </article>
       </div>
-
-      <section id="user-panel" class="panel user-panel hidden" aria-live="polite">
-        <div class="user-avatar">N</div>
-        <div>
-          <p class="eyebrow">SIGNED IN</p>
-          <h3 id="welcome-name">Welcome</h3>
-          <p id="user-email" class="muted"></p>
-          <span id="role-badge" class="badge">Member</span>
-        </div>
-      </section>
-
-      <section id="admin-panel" class="panel admin-panel hidden">
-        <div class="admin-heading">
-          <div>
-            <p class="eyebrow">ADMIN AREA</p>
-            <h3>Registered members</h3>
-          </div>
-          <button id="refresh-users" class="button button-outline" type="button">Refresh</button>
-        </div>
-        <p class="muted">මෙහි පෙන්වන්නේ profiles table එකේ public member තොරතුරු පමණි.</p>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>Username</th><th>Email</th><th>Joined</th></tr></thead>
-            <tbody id="users-list"></tbody>
-          </table>
-        </div>
-        <p id="admin-message" class="message" role="status"></p>
-      </section>
     </section>
   </main>
 
